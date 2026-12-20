@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@theme {
+  --color-aurelle-bg: #14050c;
+  --color-aurelle-bg2: #1d0711;
+  --color-aurelle-wine: #5c1026;
+  --color-aurelle-gold: #e9b98f;
+  --color-aurelle-gold2: #b98355;
+  --color-aurelle-txt: #f6ece4;
+  --color-aurelle-border: #3a1a26;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", Arial, sans-serif;
+}
+
+:root {
+  --bg: #14050c;
+  --bg2: #1d0711;
+  --wine: #5c1026;
+  --gold: #e9b98f;
+  --gold2: #b98355;
+  --txt: #f6ece4;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--txt);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.btn-aurelle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 34px;
+  background-color: var(--gold);
+  color: #2a0a14;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  border: 0;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+.btn-aurelle:hover {
+  background-color: #ffffff;
+}
+
+.btn-aurelle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: skewX(-20deg);
+  animation: aurelle-sweep 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.intro-title {
+  animation: aurelle-rise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.intro-shimmer {
+  background: linear-gradient(100deg, #b98355 25%, #fff 50%, #b98355 75%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aurelle-shine 4s linear infinite;
+}
+
+.intro-copy {
+  animation: aurelle-rise 1.4s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.card-glare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.3),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.card-tilt:hover .card-glare::after {
+  opacity: 1;
+}
+
+.card-glare::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 240, 210, 0.55), transparent);
+  transform: skewX(-20deg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.card-tilt:hover .card-glare::before {
+  left: 130%;
+  transition: left 0.9s ease;
+}
+
+.sparkle-star {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  animation: aurelle-twinkle 3.2s ease-in-out infinite;
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: perspective(800px) rotateX(20deg) translateY(50px) scale(0.94);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: aurelle-marquee 32s linear infinite;
+}
+
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(233, 185, 143, 0.16), transparent 65%);
+  transform: translate(-50%, -50%);
+  z-index: 40;
+}
+
+.fly-pin-bg {
+  background: radial-gradient(ellipse at 50% 40%, #3a0a1c 0%, #14050c 70%);
+}
+
+@keyframes aurelle-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes aurelle-shine {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes aurelle-sweep {
+  0%,
+  60% {
+    left: -70%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+@keyframes aurelle-twinkle {
+  0%,
+  100% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1) rotate(90deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes aurelle-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+}
